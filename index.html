@@ -40,23 +40,35 @@ dialog::backdrop{background:#0009;backdrop-filter:blur(12px)}
 @media(max-width:750px){.hero{padding:25px 15px}.hero svg{width:37%;height:60%;right:-4%}.hero h1{font-size:32px;max-width:68%}.hero p{max-width:67%}.hero form{max-width:100%}.cats button{padding:12px 6px}nav{padding:9px 0}.hero input{font-size:16px}.eyebrow{letter-spacing:1px}.empty{padding:28px 10px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
-<header><nav id="nav"></nav></header><main id="view"></main><dialog id="modal"></dialog><div id="alert" popover="manual"></div>
+<header><nav id="nav"><button type="button" class="brand" onclick="resetHome()"><b>S</b> Safarov Store</button><button type="button" class="" onclick="visit('fav')">♡ Sevimlilar</button><button type="button" class="" onclick="visit('chat')">Xabarlar</button><button type="button" class="" onclick="auth()">Kirish</button><button type="button" class="primary add" onclick="edit()">＋ E’lon berish</button></nav></header><noscript>Interaktiv tugmalar uchun faylni Chrome yoki Edge brauzerida oching.</noscript><main id="view"><section class="hero"><svg viewBox="0 0 360 270" aria-hidden="true">
+<defs><linearGradient id="metalShine" x2=".92" y2=".7"><stop stop-color="#fff"/><stop offset=".25" stop-color="#93ffdb"/><stop offset=".49" stop-color="#188d6a"/><stop offset=".7" stop-color="#7effce"/><stop offset="1" stop-color="#04533c"/></linearGradient><linearGradient id="glass" x2=".8" y2="1"><stop stop-color="#70dfc6"/><stop offset=".35" stop-color="#164139"/><stop offset="1" stop-color="#031310"/></linearGradient></defs>
+<g transform="rotate(-14 180 132)" fill="none" stroke="#7affd8" stroke-opacity=".35"><ellipse cx="180" cy="145" rx="167" ry="57"/><ellipse cx="180" cy="145" rx="146" ry="48"/><circle fill="white" cx="24" cy="125" r="4"/></g>
+<g transform="rotate(11 180 132)" stroke-linejoin="round"><path d="M113 80L150 68H241L263 198 225 222 92 208Z" fill="url(#metalShine)" stroke="#97ffda"/><path d="M113 80H221L225 222 92 208Z" fill="url(#glass)" stroke="#aaffeb"/><path d="M134 94V62A32 32 0 0 1 198 62V94" fill="none" stroke="url(#metalShine)" stroke-width="10" stroke-linecap="round"/><text x="134" y="181" font-size="84" font-weight="bold" fill="url(#metalShine)">S</text></g>
+<path d="M301 52l4 15 14 4-14 4-4 15-4-15-14-4 14-4zM64 178l3 11 11 3-11 3-3 11-3-11-11-3 11-3z" fill="#bcffec"/></svg>
+<div class="eyebrow">SAFAROV STORE</div><h1>Izlang. Toping. <em>Soting.</em></h1><p>O‘zbekiston bo‘ylab e’lonlar va bevosita savdo.</p>
+<form onsubmit="event.preventDefault();applyFilters()"><input id="q" placeholder="Nima qidiryapsiz?" value=""><input id="city" placeholder="Shahar yoki tuman" value=""><button class="primary">Qidirish</button></form></section>
+<div class="cats"><button type="button" class="selected" onclick="choose(0)"><span><svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg></span>Barchasi</button><button type="button" class="" onclick="choose(1)"><span><svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 2h10q2 0 2 2v16q0 2-2 2H7q-2 0-2-2V4q0-2 2-2M11 18h2"/></svg></span>Elektronika</button><button type="button" class="" onclick="choose(2)"><span><svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3L2 7l3 5 2-1v10h10V11l2 1 3-5-7-4q-3 5-6 0Z"/></svg></span>Kiyim-kechak</button><button type="button" class="" onclick="choose(3)"><span><svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 11L12 3l10 8M5 10v11h14V10M10 21v-7h4v7"/></svg></span>Uy va bog‘</button><button type="button" class="" onclick="choose(4)"><span><svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18v-6l3-7h12l3 7v6H3ZM4 11h16M6 15h2M16 15h2M5 18v2M19 18v2"/></svg></span>Transport</button><button type="button" class="" onclick="choose(5)"><span><svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 10v4M5 7v10M8 5v14M8 12h8M16 5v14M19 7v10M22 10v4"/></svg></span>Sport</button><button type="button" class="" onclick="choose(6)"><span><svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7l9-5 9 5v10l-9 5-9-5ZM3 7l9 5 9-5M12 12v10M7 5l9 5"/></svg></span>Boshqa</button></div><div class="row"><h2>Yangi e’lonlar <small id="count"></small></h2><input type="number" class="filter" id="min" placeholder="Min. so‘m" value="" oninput="applyFilters()"><input type="number" class="filter" id="max" placeholder="Maks. so‘m" value="" oninput="applyFilters()"><select id="sort" onchange="applyFilters()"><option>Eng yangi</option><option>Arzon avval</option><option>Qimmat avval</option></select></div><div id="grid" class="grid"><div class="empty"><h2>Hozircha e’lon yo‘q</h2><p>Mahsulotingizni joylash uchun «E’lon berish»ni bosing.</p><button type="button" class="primary" onclick="edit()">＋ E’lon berish</button></div></div></main><dialog id="modal"></dialog><div id="alert" popover="manual"></div>
 <script>
 const $=id=>document.getElementById(id),m=$('modal'),cats=["Barchasi","Elektronika","Kiyim-kechak","Uy va bog‘","Transport","Sport","Boshqa"],icons=['M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z', 'M7 2h10q2 0 2 2v16q0 2-2 2H7q-2 0-2-2V4q0-2 2-2M11 18h2', 'M9 3L2 7l3 5 2-1v10h10V11l2 1 3-5-7-4q-3 5-6 0Z', 'M2 11L12 3l10 8M5 10v11h14V10M10 21v-7h4v7', 'M3 18v-6l3-7h12l3 7v6H3ZM4 11h16M6 15h2M16 15h2M5 18v2M19 18v2', 'M2 10v4M5 7v10M8 5v14M8 12h8M16 5v14M19 7v10M22 10v4', 'M3 7l9-5 9 5v10l-9 5-9-5ZM3 7l9 5 9-5M12 12v10M7 5l9 5'].map(path=>'<svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="'+path+'"/></svg>')
 let data,page='home',cat=0,q='',city='',min='',max='',sort=0,timer,toastTimer
 const esc=s=>String(s??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'","&#39;")
 const price=p=>p.cost.toLocaleString('fr-FR')+' so‘m',btn=(s,f,c='')=>`<button type="button" class="${c}" onclick="${f}">${s}</button>`
-function notice(s){let a=$('alert');a.textContent=s;a.showPopover();clearTimeout(toastTimer);toastTimer=setTimeout(()=>a.hidePopover(),4000)}
-const local=location.protocol==='file:'||location.hostname.endsWith('.chatgpt.site')||location.hostname==='localhost'&&location.port!=='8000'||location.search==='?demo'
+function notice(s){let a=$('alert');a.textContent=s;if(a.showPopover)a.showPopover();else a.style.display="block";clearTimeout(toastTimer);toastTimer=setTimeout(()=>a.hidePopover?a.hidePopover():a.style.display="none",4000)}
+let local=true,volatile=false,ram=null
+function readStore(){
+ if(volatile)return ram
+ try{return JSON.parse(localStorage.getItem(dbKey)||'null')}
+ catch{volatile=true;notice('Xotira yopiq. Ma’lumotlar faqat shu oynada saqlanadi.');return ram}
+}
 let pending='',session=0,dbKey='safarov.night.1'
 function imageURL(id){return local?data.posts.find(p=>p.id===id)?.img:'/image/'+id}
 async function api(path,d={}){
  if(!local)return server(path,arguments[1])
- const state=JSON.parse(localStorage.getItem(dbKey)||'null')||{users:[null],posts:[],deals:[],messages:{}}
+ const state=readStore()||{users:[null],posts:[],deals:[],messages:{}}
  const {users,posts,deals,messages}=state
  let me=session,u=users[me],id=+d.id,p=posts.find(x=>x.id===id),deal=deals.find(x=>x.id===id)
  function need(ok,msg='Amalni bajarib bo‘lmadi'){if(!ok)throw Error(msg)}
- function save(){try{localStorage.setItem(dbKey,JSON.stringify(state))}catch{throw Error('Brauzer xotirasi to‘ldi. Kichikroq rasm tanlang.')}}
+ function save(){if(volatile){ram=state;return}try{localStorage.setItem(dbKey,JSON.stringify(state))}catch{throw Error('Brauzer xotirasi to‘ldi. Kichikroq rasm tanlang.')}}
  if(path==='data')return {me,name:u?.name,fav:u?.fav||[],posts:posts.filter(x=>x.status==='active'||x.owner===me&&x.status==='sold'),deals:deals.filter(x=>[x.owner,x.buyer].includes(me)),providers:[]}
  if(['register','login'].includes(path)){
  let login=d.login.trim().toLowerCase()
@@ -102,24 +114,24 @@ function animate(el){el.classList.remove('enter');void el.offsetWidth;el.classLi
 function popup(html){animate(m);clearInterval(timer);m.innerHTML=btn('×','m.close()','x')+html;if(!m.open)m.showModal();m.scrollTop=0}
 m.onclose=()=>{if(!m.open)clearInterval(timer)}
 async function go(dest='home'){
-data=await api('data');m.close();page=dest;animate($('view'))
+data=await api('data');if(m.open)m.close();page=dest;animate($('view'))
 if((!data.me&&page!='home')||(page=='admin'&&!data.admin))page='home'
 $('nav').innerHTML=btn('<b>S</b> Safarov Store','resetHome()','brand')+btn('♡ Sevimlilar',"visit('fav')")+btn('Xabarlar',"visit('chat')")+btn(data.me?'Profil':'Kirish',data.me?"go('me')":"auth()")+btn('＋ E’lon berish','edit()','primary add')
 if(page=='chat')return inbox()
 let title={home:'Yangi e’lonlar',fav:'Sevimlilar',me:'E’lonlarim',admin:'E’lonlar nazorati'}[page]
 $('view').innerHTML=(page=='home'?`<section class="hero"><svg viewBox="0 0 360 270" aria-hidden="true">
-<defs><linearGradient id="chrome" x2=".92" y2=".7"><stop stop-color="#fff"/><stop offset=".25" stop-color="#93ffdb"/><stop offset=".49" stop-color="#188d6a"/><stop offset=".7" stop-color="#7effce"/><stop offset="1" stop-color="#04533c"/></linearGradient><linearGradient id="glass" x2=".8" y2="1"><stop stop-color="#70dfc6"/><stop offset=".35" stop-color="#164139"/><stop offset="1" stop-color="#031310"/></linearGradient></defs>
+<defs><linearGradient id="metalShine" x2=".92" y2=".7"><stop stop-color="#fff"/><stop offset=".25" stop-color="#93ffdb"/><stop offset=".49" stop-color="#188d6a"/><stop offset=".7" stop-color="#7effce"/><stop offset="1" stop-color="#04533c"/></linearGradient><linearGradient id="glass" x2=".8" y2="1"><stop stop-color="#70dfc6"/><stop offset=".35" stop-color="#164139"/><stop offset="1" stop-color="#031310"/></linearGradient></defs>
 <g transform="rotate(-14 180 132)" fill="none" stroke="#7affd8" stroke-opacity=".35"><ellipse cx="180" cy="145" rx="167" ry="57"/><ellipse cx="180" cy="145" rx="146" ry="48"/><circle fill="white" cx="24" cy="125" r="4"/></g>
-<g transform="rotate(11 180 132)" stroke-linejoin="round"><path d="M113 80L150 68H241L263 198 225 222 92 208Z" fill="url(#chrome)" stroke="#97ffda"/><path d="M113 80H221L225 222 92 208Z" fill="url(#glass)" stroke="#aaffeb"/><path d="M134 94V62A32 32 0 0 1 198 62V94" fill="none" stroke="url(#chrome)" stroke-width="10" stroke-linecap="round"/><text x="134" y="181" font-size="84" font-weight="bold" fill="url(#chrome)">S</text></g>
+<g transform="rotate(11 180 132)" stroke-linejoin="round"><path d="M113 80L150 68H241L263 198 225 222 92 208Z" fill="url(#metalShine)" stroke="#97ffda"/><path d="M113 80H221L225 222 92 208Z" fill="url(#glass)" stroke="#aaffeb"/><path d="M134 94V62A32 32 0 0 1 198 62V94" fill="none" stroke="url(#metalShine)" stroke-width="10" stroke-linecap="round"/><text x="134" y="181" font-size="84" font-weight="bold" fill="url(#metalShine)">S</text></g>
 <path d="M301 52l4 15 14 4-14 4-4 15-4-15-14-4 14-4zM64 178l3 11 11 3-11 3-3 11-3-11-11-3 11-3z" fill="#bcffec"/></svg>
 <div class="eyebrow">SAFAROV STORE</div><h1>Izlang. Toping. <em>Soting.</em></h1><p>O‘zbekiston bo‘ylab e’lonlar va bevosita savdo.</p>
-<form onsubmit="event.preventDefault();filter()"><input id="q" placeholder="Nima qidiryapsiz?" value="${esc(q)}"><input id="city" placeholder="Shahar yoki tuman" value="${esc(city)}"><button class="primary">Qidirish</button></form></section>
-<div class="cats">${cats.map((s,i)=>btn('<span>'+icons[i]+'</span>'+s,'choose('+i+')',cat==i?'selected':'')).join('')}</div>`:page=='me'?`<div class="box row"><h2>${esc(data.name)} · ID ${data.me}</h2>${data.admin?btn('Boshqaruv',"go('admin')"):''}${btn('Chiqish',"act('logout',0,'home')",'danger')}</div>`:'')+`<div class="row"><h2>${title} <small id="count"></small></h2>${page=='home'?`<input type="number" class="filter" id="min" placeholder="Min. so‘m" value="${esc(min)}" oninput="filter()"><input type="number" class="filter" id="max" placeholder="Maks. so‘m" value="${esc(max)}" oninput="filter()"><select id="sort" onchange="filter()"><option>Eng yangi</option><option>Arzon avval</option><option>Qimmat avval</option></select>`:''}</div><div id="grid" class="grid"></div>`
+<form onsubmit="event.preventDefault();applyFilters()"><input id="q" placeholder="Nima qidiryapsiz?" value="${esc(q)}"><input id="city" placeholder="Shahar yoki tuman" value="${esc(city)}"><button class="primary">Qidirish</button></form></section>
+<div class="cats">${cats.map((s,i)=>btn('<span>'+icons[i]+'</span>'+s,'choose('+i+')',cat==i?'selected':'')).join('')}</div>`:page=='me'?`<div class="box row"><h2>${esc(data.name)} · ID ${data.me}</h2>${data.admin?btn('Boshqaruv',"go('admin')"):''}${btn('Chiqish',"act('logout',0,'home')",'danger')}</div>`:'')+`<div class="row"><h2>${title} <small id="count"></small></h2>${page=='home'?`<input type="number" class="filter" id="min" placeholder="Min. so‘m" value="${esc(min)}" oninput="applyFilters()"><input type="number" class="filter" id="max" placeholder="Maks. so‘m" value="${esc(max)}" oninput="applyFilters()"><select id="sort" onchange="applyFilters()"><option>Eng yangi</option><option>Arzon avval</option><option>Qimmat avval</option></select>`:''}</div><div id="grid" class="grid"></div>`
 if($('sort'))$('sort').selectedIndex=sort;grid()}
 function visit(dest){data.me?go(dest):auth(false,0,dest)}
 function resetHome(){q=city=min=max='';cat=sort=0;go()}
-function filter(){q=$('q').value;city=$('city').value;min=$('min').value;max=$('max').value;sort=$('sort').selectedIndex;grid()}
-function choose(i){cat=i;filter();document.querySelectorAll('.cats button').forEach((b,j)=>b.classList.toggle('selected',i==j))}
+function applyFilters(){q=$('q').value;city=$('city').value;min=$('min').value;max=$('max').value;sort=$('sort').selectedIndex;grid()}
+function choose(i){cat=i;applyFilters();document.querySelectorAll('.cats button').forEach((b,j)=>b.classList.toggle('selected',i==j))}
 function grid(){animate($('grid'));
 let has=(s,t)=>s.toLowerCase().includes(t.trim().toLowerCase())
 let list=data.posts.filter(p=>page=='me'?p.owner==data.me:p.status=='active'&&(page=='admin'||(page=='fav'?data.fav.includes(p.id):(!cat||cats[cat]==p.cat)&&has(p.title+' '+p.info,q)&&has(p.city,city)&&p.cost>=+min&&(!max||p.cost<=+max))))
@@ -174,5 +186,17 @@ let log=$('log'),last=-1
 async function load(){let list=await api('chat/'+id);if(last==list.length)return;last=list.length;log.innerHTML=list.map(x=>`<div class="msg ${x.author==data.me?'mine':''}">${esc(x.body)}</div>`).join('');log.scrollTop=log.scrollHeight}
 load();timer=setInterval(load,3500)
 if($('send'))$('send').onsubmit=async e=>{e.preventDefault();let input=$('body');await api('send',{id,body:input.value});input.value='';load()}}
-go();if(location.search.includes('error'))notice('Kirish amalga oshmadi')
+async function startStore(){
+ if(location.protocol.startsWith('http')&&!location.hostname.endsWith('.chatgpt.site')&&location.search!=='?demo'){
+ try{
+ const r=await fetch('/data',{cache:'no-store',signal:AbortSignal.timeout(2500)})
+ if(r.ok&&r.headers.get('content-type')?.includes('application/json')){
+ const result=await r.json()
+ local=!(Array.isArray(result.posts)&&Array.isArray(result.providers)&&Array.isArray(result.deals))
+ }
+ }catch{local=true}
+ }
+ try{await go()}catch{local=true;await go()}
+}
+startStore();if(location.search.includes('error'))notice('Kirish amalga oshmadi')
 </script></html>
